@@ -1,0 +1,16 @@
+#pragma once
+#include "Biblioteca.h"
+#include "NodoInterno.h"
+class ListaInterna
+{
+  private:
+  NodoInterno* raiz; 
+  
+  public:
+  ListaInterna();
+  ~ListaInterna();
+  void Insertar(Biblioteca* dato);
+  
+  //Metodo a añadir
+  void Eliminar(int id);
+};
