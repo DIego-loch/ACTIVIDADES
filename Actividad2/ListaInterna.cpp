@@ -38,3 +38,25 @@ void ListaInterna::Insertar(Biblioteca* dato)
   aux->setAbajo(aux2);
   aux2->setArriba(aux);
 }
+
+NodoInterno* ListaInterna::Buscar(int id){
+  NodoInterno* actual = raiz;
+
+  if(raiz == nullptr){
+    return;
+  }
+
+  do{
+    if(actual->getDato()->getId() == id){
+        return actual;
+    }
+
+    actual = actual->getAbajo();
+  }while(actual != raiz);
+
+  return nullptr;
+}
+
+void ListaInterna::Eliminar(int id){
+
+}
