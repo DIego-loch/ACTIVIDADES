@@ -148,5 +148,5 @@ void Graficar_Biblioteca(ListaExterna& lista)
     return;
   }
   
-  printf("DOCUMENTO CREADO BUSQUE UNO .dot")
+  printf("DOCUMENTO CREADO BUSQUE UNO .dot");
 }
