@@ -1,6 +1,7 @@
 #include "Biblioteca.h"
 #include "ListaExterna.h"
 #include "ListaInterna.h"
+#include "Graficador.h"
 #include <cstdio>
 #include <string>
 #include <iostream>
@@ -74,8 +75,7 @@ void Llenar_info(ListaExterna& lista)
   std::string nombre, autor, editorial, categoria, estado;
   
   printf("\n--- NUEVO LIBRO ---\n");
-  std::cin.ignore(); 
-  
+
   printf("ID del libro: ");
   scanf("%d", &id);
   std::cin.ignore();
@@ -139,14 +139,30 @@ void Eliminar_Libro(ListaExterna& lista)
 
 void Graficar_Biblioteca(ListaExterna& lista)
 {
-  printf("\n--- BIBLIOTECA ---\n");
+  static int numeroGrafico = 0;   // biblioteca_1, biblioteca_2, ...
 
-  NodoExterno* aux = lista.buscarCategoria("");
-  if(aux == nullptr)
+  printf("\n--- GRAFICAR BIBLIOTECA ---\n");
+
+  if(lista.getRaiz() == nullptr)
   {
-    printf("Biblioteca vacia o sin categorias.\n");
+    printf("Biblioteca vacia, no hay datos para graficar.\n");
     return;
   }
+
   
   printf("DOCUMENTO CREADO BUSQUE UNO .dot");
+
+
+  numeroGrafico++;
+  std::string nombre = "biblioteca_" + std::to_string(numeroGrafico);
+
+  if(Graficador::Graficar(lista, nombre))
+  {
+    printf("Grafico creado: %s.dot y %s.png\n", nombre.c_str(), nombre.c_str());
+  }
+  else
+  {
+    printf("No se pudo crear la imagen. Revise que Graphviz este instalado\n");
+    printf("y que el comando dot funcione en la terminal.\n");
+  }
 }

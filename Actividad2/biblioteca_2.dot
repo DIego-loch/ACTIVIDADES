@@ -1,0 +1,61 @@
+digraph Biblioteca
+{
+  graph [fontname="Helvetica", labelloc="t", fontsize=18,
+         label="Sistema de Biblioteca - Lista de listas\n\n",
+         nodesep=0.45, ranksep=0.35];
+  node [fontname="Helvetica", fontsize=10];
+  edge [arrowsize=0.6, color="#334155"];
+
+  raiz [shape=plaintext, fontcolor="#64748B", label="raiz"];
+  cat0 [shape=box, style="filled,rounded", fillcolor="#FDE6D2", color="#C2410C", penwidth=1.4, label=<<B>Novela</B><BR/><FONT POINT-SIZE="9">1 libro</FONT>>];
+  cat1 [shape=box, style="filled,rounded", fillcolor="#FDE6D2", color="#C2410C", penwidth=1.4, label=<<B>Ciencia Ficcion</B><BR/><FONT POINT-SIZE="9">1 libro</FONT>>];
+  cat2 [shape=box, style="filled,rounded", fillcolor="#FDE6D2", color="#C2410C", penwidth=1.4, label=<<B>Programacion</B><BR/><FONT POINT-SIZE="9">1 libro</FONT>>];
+  cat3 [shape=box, style="filled,rounded", fillcolor="#FDE6D2", color="#C2410C", penwidth=1.4, label=<<B>Historia</B><BR/><FONT POINT-SIZE="9">1 libro</FONT>>];
+
+  { rank=same; raiz; cat0; cat1; cat2; cat3; }
+  raiz -> cat0;
+  cat0 -> cat1 [dir=both];
+  cat1 -> cat2 [dir=both];
+  cat2 -> cat3 [dir=both];
+  cat3:n -> cat0:n [dir=both, style=dashed, color="#C2410C", constraint=false];
+
+  // Libros de la categoria Novela
+  lib0_0 [shape=plain, label=<
+    <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+      <TR><TD BGCOLOR="#DCEBFA"><B>ID 101: Cien años de soledad</B></TD></TR>
+      <TR><TD ALIGN="LEFT">Autor: Gabriel Garcia Marquez</TD></TR>
+      <TR><TD ALIGN="LEFT">Editorial: Sudamericana</TD></TR>
+      <TR><TD ALIGN="LEFT">Estado: Disponible</TD></TR>
+    </TABLE>>];
+  cat0 -> lib0_0;
+
+  // Libros de la categoria Ciencia Ficcion
+  lib1_0 [shape=plain, label=<
+    <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+      <TR><TD BGCOLOR="#DCEBFA"><B>ID 103: Dune</B></TD></TR>
+      <TR><TD ALIGN="LEFT">Autor: Frank Herbert</TD></TR>
+      <TR><TD ALIGN="LEFT">Editorial: Chilton Books</TD></TR>
+      <TR><TD ALIGN="LEFT">Estado: Disponible</TD></TR>
+    </TABLE>>];
+  cat1 -> lib1_0;
+
+  // Libros de la categoria Programacion
+  lib2_0 [shape=plain, label=<
+    <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+      <TR><TD BGCOLOR="#DCEBFA"><B>ID 104: El lenguaje de programacion C</B></TD></TR>
+      <TR><TD ALIGN="LEFT">Autor: Brian Kernighan y Dennis Ritchie</TD></TR>
+      <TR><TD ALIGN="LEFT">Editorial: Prentice Hall</TD></TR>
+      <TR><TD ALIGN="LEFT">Estado: Disponible</TD></TR>
+    </TABLE>>];
+  cat2 -> lib2_0;
+
+  // Libros de la categoria Historia
+  lib3_0 [shape=plain, label=<
+    <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+      <TR><TD BGCOLOR="#DCEBFA"><B>ID 105: Historia de Guatemala</B></TD></TR>
+      <TR><TD ALIGN="LEFT">Autor: Severo Martinez</TD></TR>
+      <TR><TD ALIGN="LEFT">Editorial: USAC</TD></TR>
+      <TR><TD ALIGN="LEFT">Estado: Prestado</TD></TR>
+    </TABLE>>];
+  cat3 -> lib3_0;
+}
