@@ -42,21 +42,34 @@ void ListaInterna::Insertar(Biblioteca* dato)
 NodoInterno* ListaInterna::Buscar(int id){
   NodoInterno* actual = raiz;
 
-  if(raiz == nullptr){
-    return;
-  }
-
-  do{
+  while(actual != nullptr){
     if(actual->getDato()->getId() == id){
-        return actual;
+      return actual;
     }
 
     actual = actual->getAbajo();
-  }while(actual != raiz);
+  }
 
   return nullptr;
 }
 
 void ListaInterna::Eliminar(int id){
+  NodoInterno* actual = Buscar(id);
 
+  if(actual == nullptr){
+    return;
+  }
+
+  if(actual->getArriba() != nullptr){
+    actual->getArriba()->setAbajo(actual->getAbajo());
+  }else{
+    raiz = actual->getAbajo();
+  }
+
+  if(actual->getAbajo() != nullptr){
+    actual->getAbajo()->setArriba(actual->getArriba());
+  }
+
+  delete actual->getDato();
+  delete actual;
 }
