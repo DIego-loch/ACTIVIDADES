@@ -13,4 +13,10 @@ class ListaInterna
   
   //Metodo a añadir
   void Eliminar(int id);
+
+  // Para recorrer los libros desde afuera
+  NodoInterno* getRaiz() const
+  {
+    return raiz;
+  }
 };
