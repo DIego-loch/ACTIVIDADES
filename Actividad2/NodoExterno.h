@@ -4,17 +4,28 @@
 class NodoExterno
 {
   private:
+  std::string Categoria;
   ListaInterna* abajo;
   NodoExterno* arriba;
   NodoExterno* izquierda;
   NodoExterno* derecha;
   
   public:
-  NodoExterno(ListaInterna* dato):abajo(dato), arriba(nullptr), izquierda(nullptr), derecha(nullptr){}
+  NodoExterno(ListaInterna* dato, const std::string cat):Categoria(cat), abajo(dato), arriba(nullptr), izquierda(nullptr), derecha(nullptr){}
  
  
   //Metodos getters y setters
   
+ const std::string& getCategoria() const
+ {
+   return Categoria;
+ }
+ 
+  void setCategoria(const std::string& nuevo)
+ {
+   Categoria = nuevo;
+ }
+ 
  ListaInterna* getAbajo() const
   {
     return abajo;

@@ -12,7 +12,7 @@ class ListaExterna
   public:
   ListaExterna();
   ~ListaExterna();
-  void InsertarCabecera(ListaInterna* Lista);
+  void InsertarCabecera(ListaInterna* Lista, const std::string nombre);
   void EliminarCabecera(int id);
-  
+  NodoExterno* buscarCategoria(const std::string& categoria);
 };

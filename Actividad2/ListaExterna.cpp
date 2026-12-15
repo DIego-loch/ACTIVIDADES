@@ -27,9 +27,9 @@ ListaExterna::~ListaExterna()
 }
 
 
-void ListaExterna::InsertarCabecera(ListaInterna* lista)
+void ListaExterna::InsertarCabecera(ListaInterna* lista, std::string nombre)
 {
-  NodoExterno* aux = new NodoExterno(lista);
+  NodoExterno* aux = new NodoExterno(lista, nombre);
   
   if(raiz == nullptr)
   {
@@ -45,4 +45,19 @@ void ListaExterna::InsertarCabecera(ListaInterna* lista)
   ultimo->setDerecha(aux);
   raiz->setIzquierda(aux);
   
+}
+
+NodoExterno* ListaExterna::buscarCategoria(const std::string& categoria)
+{
+  if(raiz == nullptr) return nullptr;
+
+  NodoExterno* aux = raiz;
+  do
+  {
+    if(aux->getCategoria() == categoria)
+      return aux;
+    aux = aux->getDerecha();
+  } while(aux != raiz);
+
+  return nullptr;
 }
