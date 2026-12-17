@@ -150,7 +150,7 @@ void ArbolBinarioDeBusquedaPeliculas::generarDot() {
     }
 }
 
-// ================== BUSQUEDA ==================
+// aqui esta el metodo de buscar
 NodoArbolPeliculas* ArbolBinarioDeBusquedaPeliculas::buscar(const std::string& codigo) {
     return buscarAux(raiz, codigo);
 }
@@ -173,7 +173,7 @@ NodoArbolPeliculas* ArbolBinarioDeBusquedaPeliculas::buscarAux(NodoArbolPelicula
         return buscarAux(nodo->getDer(), codigo);
     }
 }
-// ==============================================
+
 
 ArbolBinarioDeBusquedaPeliculas::~ArbolBinarioDeBusquedaPeliculas() {
     eliminarNodos(raiz);
