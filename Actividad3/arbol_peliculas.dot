@@ -1,0 +1,25 @@
+digraph ArbolBinarioDeBusquedaPeliculas {
+bgcolor=lightblue;
+Node [shape=square, style=filled, fillcolor=beige, color=black, penwidth=2];
+edge [splines=polyline, arrowhead=curve];
+"Megalopolis\n(P072)" -> "Inception\n(P034)";
+"Megalopolis\n(P072)" -> "Gladiador\n(P089)";
+"Inception\n(P034)" -> "Pulp Fiction\n(P015)";
+"Inception\n(P034)" -> "Matrix\n(P051)";
+"Pulp Fiction\n(P015)" -> "El Padrino\n(P003)";
+"Pulp Fiction\n(P015)" -> "Titanic\n(P028)";
+"El Padrino\n(P003)" -> "Forrest Gump\n(P012)";
+"Forrest Gump\n(P012)" -> "Coco\n(P007)";
+"Titanic\n(P028)" -> "Django Sin Cadenas\n(P021)";
+"Django Sin Cadenas\n(P021)" -> "Diego\n(P022)";
+"Matrix\n(P051)" -> "Parasitos\n(P044)";
+"Matrix\n(P051)" -> "Interstellar\n(P067)";
+"Parasitos\n(P044)" -> "Interestelar\n(P039)";
+"Parasitos\n(P044)" -> "Avengers Endgame\n(P048)";
+"Interstellar\n(P067)" -> "El Rey Leon\n(P059)";
+"El Rey Leon\n(P059)" -> "El Gran Hotel Budapest\n(P063)";
+"Gladiador\n(P089)" -> "El Silencio de los Inocentes\n(P081)";
+"Gladiador\n(P089)" -> "Avatar\n(P096)";
+"El Silencio de los Inocentes\n(P081)" -> "The Dark Knight\n(P078)";
+"Avatar\n(P096)" -> "El Exorcista\n(P093)";
+}
