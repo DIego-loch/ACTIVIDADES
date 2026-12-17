@@ -13,7 +13,7 @@ int main() {
         std::cout << "1. Insertar pelicula" << std::endl;
         std::cout << "2. Graficar arbol" << std::endl;
         std::cout << "3. Cargar CSV con peliculas" << std::endl;
-        std::cout << "4. Buscar pelicula por codigo" << std::endl; // NUEVO
+        std::cout << "4. Buscar pelicula por codigo" << std::endl;
         std::cout << "0. Salir" << std::endl;
         std::cout << "Ingrese una opcion: ";
         std::cin >> opcion;
@@ -41,12 +41,15 @@ int main() {
             arbol.cargarCSV(ruta);
             break;
         }
-        case 4: { // NUEVO
+        case 4: {
             std::string codigo;
             std::cout << "Ingrese el codigo a buscar: ";
             std::getline(std::cin, codigo);
-            if (arbol.buscar(codigo)) {
-                std::cout << "Pelicula ENCONTRADA." << std::endl;
+
+            NodoArbolPeliculas* encontrado = arbol.buscar(codigo);
+            if (encontrado != nullptr) {
+                std::cout << "Pelicula ENCONTRADA:" << std::endl;
+                std::cout << encontrado->getPelicula() << std::endl;
             } else {
                 std::cout << "Pelicula NO encontrada." << std::endl;
             }

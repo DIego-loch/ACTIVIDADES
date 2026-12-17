@@ -100,6 +100,10 @@ void ArbolBinarioDeBusquedaPeliculas::cargarCSV(const std::string& ruta) {
 void ArbolBinarioDeBusquedaPeliculas::generarDotAux(NodoArbolPeliculas* nodo, std::ofstream& archivo) {
     if (nodo != nullptr) {
         std::string nombreNodo = "\"" + nodo->getPelicula().getNombre() + "\\n(" + nodo->getPelicula().getCodigo() + ")\"";
+
+        // Declarar el nodo explicitamente con su etiqueta
+        archivo << nombreNodo << " [label=" << nombreNodo << "];\n";
+
         if (nodo->getIzq() != nullptr) {
             std::string nombreIzq = "\"" + nodo->getIzq()->getPelicula().getNombre() + "\\n(" + nodo->getIzq()->getPelicula().getCodigo() + ")\"";
             archivo << nombreNodo << " -> " << nombreIzq << ";\n";
@@ -108,12 +112,21 @@ void ArbolBinarioDeBusquedaPeliculas::generarDotAux(NodoArbolPeliculas* nodo, st
             std::string nombreDer = "\"" + nodo->getDer()->getPelicula().getNombre() + "\\n(" + nodo->getDer()->getPelicula().getCodigo() + ")\"";
             archivo << nombreNodo << " -> " << nombreDer << ";\n";
         }
+
         generarDotAux(nodo->getIzq(), archivo);
         generarDotAux(nodo->getDer(), archivo);
     }
 }
 
 void ArbolBinarioDeBusquedaPeliculas::generarDot() {
+    if (raiz == nullptr) {
+        std::cout << "El arbol esta vacio. Cargue peliculas (opcion 3) antes de graficar." << std::endl;
+        return;
+    }
+
+    // Borrar archivos anteriores para evitar bloqueos al sobrescribir en VS Code
+    system("rm -f arbol_peliculas.dot arbol_peliculas.png");
+
     std::ofstream archivo("arbol_peliculas.dot");
     archivo << "digraph ArbolBinarioDeBusquedaPeliculas {\n";
     archivo << "bgcolor=lightblue;\n";
@@ -124,8 +137,17 @@ void ArbolBinarioDeBusquedaPeliculas::generarDot() {
     archivo << "}\n";
     archivo.close();
 
-    system("dot -Tpng arbol_peliculas.dot -o arbol_peliculas.png");
-    system("xdg-open arbol_peliculas.png");
+    int resultado = system("dot -Tpng arbol_peliculas.dot -o arbol_peliculas.png");
+    if (resultado != 0) {
+        std::cout << "Error al generar el PNG. Verifica que Graphviz (dot) este instalado." << std::endl;
+    } else {
+        std::cout << "Archivo arbol_peliculas.png generado correctamente." << std::endl;
+        #ifdef _WIN32
+            system("start arbol_peliculas.png");
+        #else
+            system("xdg-open arbol_peliculas.png > /dev/null 2>&1 &");
+        #endif
+    }
 }
 
 // ================== BUSQUEDA ==================
