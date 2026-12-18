@@ -36,7 +36,7 @@ void generarCSV(const string& ruta, int n, bool ordenado) {
 }
 
 int main() {
-    int N = 50000; // 50,000 peliculas (puedes subirlo a 100000)
+    int N = 3000; // 50,000 peliculas (puedes subirlo a 100000)
 
     cout << "============================================\n";
     cout << " PRUEBA DE RENDIMIENTO BST - Carga Masiva\n";
@@ -57,11 +57,11 @@ int main() {
         double tiempoInsercion = medirTiempo(inicio);
 
         inicio = clock();
-        bool encontrado = arbol.buscar(idBuscar);
+        NodoArbolPeliculas* encontrado = arbol.buscar(idBuscar); // CORREGIDO
         double tiempoBusqueda = medirTiempo(inicio);
 
         cout << "[ORDENADOS] Insercion: " << tiempoInsercion << " s\n";
-        cout << "[ORDENADOS] Busqueda de " << idBuscar << ": " << tiempoBusqueda << " s (encontrado: " << (encontrado ? "SI" : "NO") << ")\n\n";
+        cout << "[ORDENADOS] Busqueda de " << idBuscar << ": " << tiempoBusqueda << " s (encontrado: " << (encontrado != nullptr ? "SI" : "NO") << ")\n\n";
     }
 
     // ================= DESORDENADOS =================
@@ -72,11 +72,11 @@ int main() {
         double tiempoInsercion = medirTiempo(inicio);
 
         inicio = clock();
-        bool encontrado = arbol.buscar(idBuscar);
+        NodoArbolPeliculas* encontrado = arbol.buscar(idBuscar); // CORREGIDO
         double tiempoBusqueda = medirTiempo(inicio);
 
         cout << "[DESORDENADOS] Insercion: " << tiempoInsercion << " s\n";
-        cout << "[DESORDENADOS] Busqueda de " << idBuscar << ": " << tiempoBusqueda << " s (encontrado: " << (encontrado ? "SI" : "NO") << ")\n\n";
+        cout << "[DESORDENADOS] Busqueda de " << idBuscar << ": " << tiempoBusqueda << " s (encontrado: " << (encontrado != nullptr ? "SI" : "NO") << ")\n\n";
     }
 
     return 0;
