@@ -1,0 +1,7 @@
+digraph ArbolBinarioDeBusquedaPilotos {
+bgcolor=lightblue;
+Node [shape=square, style=filled, fillcolor=beige, color=black, penwidth=2];
+edge [splines=polyline, arrowhead=curve];
+"Piloto1\n545 horas" -> "Piloto3\n64 horas";
+"Piloto1\n545 horas" -> "Piloto2\n5645 horas";
+}
